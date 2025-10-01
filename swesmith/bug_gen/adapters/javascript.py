@@ -1,12 +1,12 @@
 import re
 import warnings
 
-import tree_sitter_javascript as tsjs
+import tree_sitter_javascript as js
 
 from swesmith.constants import CodeEntity, CodeProperty, TODO_REWRITE
 from tree_sitter import Language, Parser
 
-JS_LANGUAGE = Language(tsjs.language())
+JS_LANGUAGE = Language(js.language())
 
 
 class JavaScriptEntity(CodeEntity):
