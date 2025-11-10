@@ -6,8 +6,10 @@
 # Folders
 hidden/
 logs/
+logs*/
 notebooks/
 repos/
+/venv*
 
 # General python
 
@@ -187,4 +189,56 @@ poetry.toml
 pyrightconfig.json
 
 # End of https://www.toptal.com/developers/gitignore/api/python
+
+*.md
+*.out
+test_*.py
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*.java
+*.class
+mini-swe-agent-automate-repo-installation/
+
+agent-result/
+arch/
 

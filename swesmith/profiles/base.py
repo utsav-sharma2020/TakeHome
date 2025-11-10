@@ -61,8 +61,8 @@ class RepoProfile(ABC, metaclass=SingletonMeta):
 
     org_dh: str = ORG_NAME_DH
     org_gh: str = ORG_NAME_GH
-    arch: str = "x86_64" if platform.machine() not in {"aarch64", "arm64"} else "arm64"
-    pltf: str = "linux/x86_64" if arch == "x86_64" else "linux/arm64/v8"
+    arch: str = "x86_64"
+    pltf: str = "linux/x86_64"
     exts: list[str] = field(default_factory=lambda: SUPPORTED_EXTS)
     eval_sets: set[str] = field(default_factory=set)
 
@@ -314,7 +314,7 @@ class RepoProfile(ABC, metaclass=SingletonMeta):
 
     def get_container(self, instance: dict) -> Container:
         """Return a docker container with the task instance initialized"""
-        client = docker.from_env()
+        client = docker.from_env(timeout=180)
         self.pull_image()
         container = client.containers.create(
             image=self.image_name,
